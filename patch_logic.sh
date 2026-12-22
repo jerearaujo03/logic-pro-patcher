@@ -25,7 +25,7 @@ fi
 echo "[+] Compiling Universal BNNS shim library..."
 clang -dynamiclib -arch arm64 -arch x86_64 \
     -install_name "@loader_path/libBNNSFix.dylib" \
-    -reexport_framework Accelerate \
+    -Wl,-reexport_framework,Accelerate \
     -O3 \
     -o "$SHIM_DYLIB" "$SHIM_SRC"
 
